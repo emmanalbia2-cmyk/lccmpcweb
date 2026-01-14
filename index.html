@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LCCMPC - La Consolacion College Multi-Purpose Cooperative</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; }
+        
+        .hidden-view { display: none !important; }
+        .section-title { position: relative; padding-bottom: 1rem; margin-bottom: 2rem; }
+        .section-title::after { content: ''; position: absolute; left: 0; bottom: 0; width: 50px; height: 4px; background: #075985; }
+        
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .bg-grid { background-image: radial-gradient(#e5e7eb 1px, transparent 1px); background-size: 20px 20px; }
+
+        /* View Switching Classes */
+        .view-section { display: block; animation: fadeIn 0.5s ease-in-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Custom Scrollbar for admin panels */
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Secret Admin Trigger Cursor */
+        .admin-trigger { cursor: context-menu; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <header class="bg-sky-900 text-white py-2 px-4 border-b border-sky-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs font-medium">
+            <div class="flex gap-6 items-center">
+                <span class="flex items-center gap-2"><i data-lucide="phone" class="w-3.5 h-3.5 text-sky-300"></i> Smart: 09102331984 / Globe: 09543445529</span>
+                <span class="flex items-center gap-2"><i data-lucide="mail" class="w-3.5 h-3.5 text-sky-300"></i> lacompc25@gmail.com</span>
+            </div>
+            <div class="mt-2 md:mt-0 opacity-80 italic">Orobia Building, Lanuza Street, San Francisco, Iriga City</div>
+        </div>
+    </header>
+
+    <nav class="bg-white border-b sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <img src="logo.png" alt="LCCMPC Logo" class="h-12 w-auto object-contain rounded-md shadow-sm">
+                <div>
+                    <h1 class="text-xl font-black text-sky-950 leading-none tracking-tighter">LCCMPC</h1>
+                    <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">Iriga Multi-Purpose Cooperative</p>
+                </div>
+            </div>
+            
+            <div id="nav-public" class="hidden lg:flex gap-8 font-bold text-xs text-gray-600 uppercase tracking-widest items-center">
+                <a href="#about" class="px-4 py-2 rounded-lg hover:bg-sky-100 hover:text-sky-800 transition">History</a>
+                <a href="#ethics" class="px-4 py-2 rounded-lg hover:bg-sky-100 hover:text-sky-800 transition">Conduct</a>
+                <a href="#services" class="px-4 py-2 rounded-lg hover:bg-sky-100 hover:text-sky-800 transition">Services</a>
+                </div>
+
+            <div id="nav-user" class="hidden flex items-center gap-4">
+                <div class="flex items-center gap-2 bg-sky-50 px-3 py-1.5 rounded-full border border-sky-200">
+                    <span class="w-6 h-6 bg-sky-800 text-white rounded-full flex items-center justify-center text-[10px] font-bold">AD</span>
+                    <span class="text-sky-950 text-xs font-bold">Administrator</span>
+                </div>
+                <button onclick="handleLogout()" class="text-red-500 hover:text-red-700 font-bold text-xs uppercase flex items-center gap-1">
+                    <i data-lucide="log-out" class="w-4 h-4"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="view-landing" class="view-section">
+        
+        <section class="relative bg-sky-950 py-24 px-4 overflow-hidden">
+            <div class="absolute inset-0 bg-grid opacity-10"></div>
+            <div class="max-w-7xl mx-auto relative z-10 grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-6xl font-black text-white mb-6 leading-[1.1] tracking-tight">Build Up Your Money, <span class="text-amber-400 underline decoration-sky-500">Be a Member</span> of LCCMPC.</h2>
+                    <p class="text-lg text-sky-100 mb-10 max-w-lg leading-relaxed">Join Iriga's trusted cooperative. La Consolacion College Iriga Multipurpose Cooperative empowers the Rinconada community through financial resiliency and shared values.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#about" class="bg-white/10 hover:bg-white/20 text-white px-10 py-5 rounded-lg font-black border border-white/20 transition backdrop-blur-sm">OUR HISTORY</a>
+                        <a href="#services" class="bg-amber-500 hover:bg-amber-600 text-sky-950 px-10 py-5 rounded-lg font-black shadow-2xl transition-all">VIEW SERVICES</a>
+                    </div>
+                </div>
+                <div class="bg-white p-2 rounded-2xl shadow-2xl rotate-1">
+                    <div class="bg-sky-50 p-8 rounded-xl border-2 border-dashed border-sky-200">
+                        <h3 class="text-sky-900 font-black mb-4 uppercase tracking-tighter text-2xl flex items-center gap-2">
+                            <i data-lucide="map-pin" class="text-amber-500"></i> Main Office
+                        </h3>
+                        <div class="space-y-4 text-gray-700">
+                            <p class="font-bold text-lg">La Consolacion College MPC</p>
+                            <p class="text-sm italic">Orobia Building, Lanuza Street, San Francisco, Iriga City (Beside Iriga Papermart)</p>
+                            <hr class="border-sky-100">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-[10px] font-bold text-sky-800 uppercase">Area of Operation</p>
+                                    <p class="text-xs font-medium">Iriga City, Camarines Sur</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold text-sky-800 uppercase">Contact</p>
+                                    <p class="text-xs font-medium">0910-233-1984</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 px-4 bg-white">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="group p-8 rounded-2xl bg-sky-50 border border-sky-100 hover:bg-sky-800 hover:text-white transition-all duration-500">
+                        <i data-lucide="eye" class="w-12 h-12 text-sky-800 group-hover:text-amber-400 mb-6"></i>
+                        <h3 class="text-2xl font-black mb-4 uppercase tracking-tighter">VISION</h3>
+                        <p class="text-sm leading-relaxed opacity-90">To become the leading multipurpose cooperative in Rinconada, Camarines Sur responsive to the needs of its stakeholder upholding professional ethics, integrity and resiliency.</p>
+                    </div>
+                    <div class="group p-8 rounded-2xl bg-sky-50 border border-sky-100 hover:bg-sky-800 hover:text-white transition-all duration-500">
+                        <i data-lucide="target" class="w-12 h-12 text-sky-800 group-hover:text-amber-400 mb-6"></i>
+                        <h3 class="text-2xl font-black mb-4 uppercase tracking-tighter">MISSION</h3>
+                        <p class="text-sm leading-relaxed opacity-90">To uplift the morale and financial status of the stakeholder of LCCI Multipurpose Cooperative in Rinconada Area.</p>
+                    </div>
+                    <div class="group p-8 rounded-2xl bg-amber-50 border border-amber-100 hover:bg-amber-600 hover:text-white transition-all duration-500">
+                        <i data-lucide="heart" class="w-12 h-12 text-amber-600 group-hover:text-white mb-6"></i>
+                        <h3 class="text-2xl font-black mb-4 uppercase tracking-tighter">PILOSOPIYA</h3>
+                        <p class="text-xs leading-relaxed opacity-90 italic">"Kami ang mga miyembro ng LCC MPC ay naniniwala na ang kooperatiba ang pinagmumulan ng pagbuo ng halaga kung saan ang pagtutulungan, kalidad ng tulong sa saril integridad at pagkakaisa ay maaaring maghari sa aming mga buso. Na sa pamamagitan ng ating pinagsama-samang yamang tao at materyal, ang bawat kasapi ay mapapaunlad ang kanyang sarili lipunan at ekonomiya at makakapag-ambag siya sa pagkamit ng layunin ng bansa."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+         <section class="py-20 px-4 bg-gray-50 overflow-hidden relative">
+        <div class="max-w-5xl mx-auto relative z-10">
+            <h2 class="text-4xl font-black text-sky-950 section-title uppercase tracking-tighter mb-12">Brief History of LCC – Iriga Multipurpose Cooperative</h2>
+            <div class="space-y-8 text-gray-700 leading-relaxed text-sm md:text-base">
+                <div class="flex gap-6 items-start">
+                    <div class="bg-sky-800 text-white px-4 py-2 rounded-lg font-black text-xl shadow-lg shrink-0">1976</div>
+                    <p>Cooperatives started in the Philippines because of the economic situation... <strong>Mother Leontina Castillo, OSA</strong> conducted the Pre-Membership Education Seminar to 17 faculty members of La Consolacion Academy Iriga. On <strong>September 5, 1976</strong>, the Laboratory Credit Union was organized with an initial capital of <strong>P255.00</strong>.</p>
+                </div>
+                <div class="flex gap-6 items-start">
+                    <div class="bg-sky-800 text-white px-4 py-2 rounded-lg font-black text-xl shadow-lg shrink-0">1977</div>
+                    <p>The <strong>Credit Union</strong> extended its services to the La Consolacion Academy students as Associate Members in order to develop thrift and honesty among themselves.</p>
+                </div>
+                <div class="flex gap-6 items-start">
+                    <div class="bg-sky-800 text-white px-4 py-2 rounded-lg font-black text-xl shadow-lg shrink-0">1983</div>
+                    <p>Membership increased, more capital build up. Services extended to acquiring/selling basic commodities. Name changed to <strong>La Consolacion Academy Multipurpose Cooperative</strong> and affiliated with CEDCI Manila.</p>
+                </div>
+                <div class="flex gap-6 items-start">
+                    <div class="bg-sky-800 text-white px-4 py-2 rounded-lg font-black text-xl shadow-lg shrink-0">1991</div>
+                    <p>Registered to the <strong>Cooperative Development Authority (CDA)</strong> on April 16, 1991 (Reg #0911). By 1993, the name was updated to <strong>La Consolacion College Iriga Multipurpose Cooperative</strong>.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border-l-8 border-sky-800 shadow-sm italic">
+                    "At present, the LCC-I Multi-Purpose Cooperative on its 49th Year of Existence has continued its mission to serve and educate its members not only to uplift their economic status but also to value the importance of cooperation and responsibility."
+                </div>
+                <p class="text-xs text-gray-500">Relocated to Iriga Shopping Arcade (2015), back to LCCR Compound (2016), and finally to <strong>Orobia Building (April 2023)</strong>.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border-l-8 border-gray-800 shadow-sm">
+                    <Strong>PRINCIPLES AND PRACTICES OF THE COOPERATIVE</Strong><br>Voluntary and Open Membership, Democratic Member Control, Member Economic Participation, Autonomy and Independence, Education, Training and Information, Cooperation among Cooperatives, Concern for community
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <section id="ethics" class="py-24 px-4 bg-white border-y border-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-sky-950 uppercase tracking-tighter mb-4">Code of Conduct & Ethical Standards</h2>
+                <p class="text-sky-600 font-bold italic tracking-widest">(GABAY SA TAMANG PAG-UUGALI AT ASAL)</p>
+            </div>
+            
+            <div class="mb-20">
+                <h3 class="text-xl font-black text-sky-800 mb-8 flex items-center gap-3">
+                    <span class="bg-sky-800 text-white w-10 h-10 rounded-full flex items-center justify-center text-sm">III</span>
+                    ARTICLE III: FOUNDATION PRINCIPLES
+                </h3>
+                <div class="grid md:grid-cols-5 gap-6">
+                    <div class="p-6 border-b-4 border-sky-800 bg-gray-50 rounded-lg">
+                        <h4 class="font-black text-sky-950 text-xs mb-3">INTEGRIDAD</h4>
+                        <p class="text-[10px] text-gray-500 italic mb-2">"Honesty is the best policy."</p>
+                        <p class="text-[11px] font-bold">Katapatan ang lagi nating panuntunan.</p>
+                    </div>
+                    <div class="p-6 border-b-4 border-amber-500 bg-gray-50 rounded-lg">
+                        <h4 class="font-black text-sky-950 text-xs mb-3">FAIRNESS</h4>
+                        <p class="text-[10px] text-gray-500 italic mb-2">"Fairness is what justice really is."</p>
+                        <p class="text-[11px] font-bold">Pagkapantay-pantay ang lagi nating hangarin.</p>
+                    </div>
+                    <div class="p-6 border-b-4 border-sky-800 bg-gray-50 rounded-lg">
+                        <h4 class="font-black text-sky-950 text-xs mb-3">PANANAGUTAN</h4>
+                        <p class="text-[10px] text-gray-500 italic mb-2">"Accountability breeds response-ability."</p>
+                        <p class="text-[11px] font-bold">Gawin ang tungkulin ng maayos dahil may pananagutan tayo.</p>
+                    </div>
+                    <div class="p-6 border-b-4 border-amber-500 bg-gray-50 rounded-lg">
+                        <h4 class="font-black text-sky-950 text-xs mb-3">ANINAW</h4>
+                        <p class="text-[10px] text-gray-500 italic mb-2">"Honesty and transparency make you vulnerable."</p>
+                        <p class="text-[11px] font-bold">Maging bukas upang masuri sa napapanahong paraan.</p>
+                    </div>
+                    <div class="p-6 border-b-4 border-sky-800 bg-gray-50 rounded-lg">
+                        <h4 class="font-black text-sky-950 text-xs mb-3">PAGKAMAGILIW</h4>
+                        <p class="text-[10px] text-gray-500 italic mb-2">"The difference between a friend and an enemy."</p>
+                        <p class="text-[11px] font-bold">Gabay na ito ng may pagkamagiliw.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <h3 class="text-lg font-black text-sky-800 mb-6 uppercase border-l-4 border-amber-500 pl-4">Article V: Directors, Officers and Employees</h3>
+                    <div class="space-y-4 text-xs leading-relaxed text-gray-700">
+                        <div class="flex gap-3 bg-sky-50 p-4 rounded-lg">
+                            <span class="font-black text-sky-800">1.1</span>
+                            <p>Sila dapat ay nagbabahagi ng tumpak na impormasyon patungkol sa kondisyong pampinanayal at operasyon.</p>
+                        </div>
+                        <div class="flex gap-3 bg-sky-50 p-4 rounded-lg">
+                            <span class="font-black text-sky-800">1.2</span>
+                            <p>Sila ay dapat sumang-ayon sa isang panunumpa sa katungkulan at lihim na kasunduan.</p>
+                        </div>
+                        <div class="flex gap-3 bg-sky-50 p-4 rounded-lg">
+                            <span class="font-black text-sky-800">1.3</span>
+                            <p>Dapat sumunod sa prinsipyo ng katapatan at dedikasyon sa pagganap ng tungkulin.</p>
+                        </div>
+                        <div class="flex gap-3 bg-sky-50 p-4 rounded-lg">
+                            <span class="font-black text-sky-800">1.8</span>
+                            <p>Iwasang madawit sa transaksyon na salungat sa kooperatiba.</p>
+                        </div>
+                        <div class="flex gap-3 bg-sky-50 p-4 rounded-lg">
+                            <span class="font-black text-sky-800">1.10</span>
+                            <p>Bilang mga tagapangasiwa, sila dapat ang mangalaga ng pondo ng buong kooperatiba alinsunod sa maalam na kasanayan sa Negosyo.</p>
+                        </div>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase mt-4">* Including all points from 1.1 to 1.10 as defined in institutional docs.</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-black text-sky-800 mb-6 uppercase border-l-4 border-sky-800 pl-4">Article V: Section 2 Members</h3>
+                    <div class="space-y-4 text-xs leading-relaxed text-gray-700">
+                        <div class="flex gap-3 bg-amber-50 p-4 rounded-lg">
+                            <span class="font-black text-amber-600">2.1</span>
+                            <p>Ang bawat kasapi ay dapat magtaguyod ng tunguhin, misyon at mahalagang pag-uugali ng kooperatiba.</p>
+                        </div>
+                        <div class="flex gap-3 bg-amber-50 p-4 rounded-lg">
+                            <span class="font-black text-amber-600">2.2</span>
+                            <p>Lumahok nang aktibo sa lahat ng mga gawain at pagsisikap ng kooperatiba.</p>
+                        </div>
+                        <div class="flex gap-3 bg-amber-50 p-4 rounded-lg">
+                            <span class="font-black text-amber-600">2.3</span>
+                            <p>Panatilihin ang pagiging matuwid sa moral upang mapahalagahan ang pinagkaugalian na prinsipyo ng pagiging marangal.</p>
+                        </div>
+                        <div class="flex gap-3 bg-amber-50 p-4 rounded-lg">
+                            <span class="font-black text-amber-600">2.4</span>
+                            <p>Makilahok sa lahat ng adhikain at gawain ng kooperatiba nang may pagkakasundo, respeto, at paggalang.</p>
+                        </div>
+                        <div class="flex gap-3 bg-amber-50 p-4 rounded-lg">
+                            <span class="font-black text-amber-600">2.5</span>
+                            <p>Humulagpos sa kahit anong masama at hindi magandang gawain na itinuturing na labag sa batas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+        <section id="services" class="py-24 px-4 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-black text-sky-950 section-title uppercase tracking-tighter mb-12">Services Offered & Benefits</h2>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 flex flex-col">
+                    <div class="bg-sky-800 p-8 text-white">
+                        <h3 class="text-2xl font-black uppercase mb-2">Credit Union</h3>
+                        <p class="text-xs text-sky-200 font-bold tracking-widest">SAVINGS & TIME DEPOSITS</p>
+                    </div>
+                    <div class="p-8 flex-1 space-y-6">
+                        <div class="p-4 bg-sky-50 rounded-xl border border-sky-100">
+                            <p class="text-xs font-black text-sky-800 uppercase mb-1">Savings Deposit</p>
+                            <p class="text-sm">Min Deposit: <strong>₱ 1,000</strong></p>
+                            <p class="text-[10px] text-gray-500 mt-1">1% interest per annum</p>
+                        </div>
+                        <div class="p-4 bg-sky-50 rounded-xl border border-sky-100">
+                            <p class="text-xs font-black text-sky-800 uppercase mb-1">Time Deposit</p>
+                            <p class="text-sm">Min Deposit: <strong>₱ 5,000</strong></p>
+                            <p class="text-[10px] text-gray-500 mt-1">3 months maturity | 1.5% Interest p.a.</p>
+                        </div>
+                        <div class="pt-4 border-t border-gray-100">
+                            <p class="text-xs font-black text-sky-950 uppercase mb-4">Available Loans:</p>
+                            <ul class="grid grid-cols-2 gap-2 text-[10px] font-bold">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3 h-3 text-sky-600"></i> Providential</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3 h-3 text-sky-600"></i> Petty Cash</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3 h-3 text-sky-600"></i> Emergency</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3 h-3 text-sky-600"></i> Educational</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3 h-3 text-sky-600"></i> Gadget</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="benefits" class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 flex flex-col">
+                    <div class="bg-amber-600 p-8 text-white">
+                        <h3 class="text-2xl font-black uppercase mb-2">Consumer</h3>
+                        <p class="text-xs text-amber-100 font-bold tracking-widest">GOODS & COMMODITIES</p>
+                    </div>
+                    <div class="p-8 flex-1 space-y-6">
+                        <div class="p-4 bg-amber-50 rounded-xl border border-amber-100">
+                            <p class="text-xs font-black text-amber-800 uppercase mb-1">Commodity Loan</p>
+                            <p class="text-sm font-bold">100% of the Share Capital</p>
+                        </div>
+                        <div class="p-4 bg-amber-50 rounded-xl border border-amber-100">
+                            <p class="text-xs font-black text-amber-800 uppercase mb-1">Consumer Store</p>
+                            <p class="text-sm">Standard prices on basic commodities.</p>
+                        </div>
+                        <div class="p-4 bg-amber-50 rounded-xl border border-amber-100">
+                            <p class="text-xs font-black text-amber-800 uppercase mb-1">Prepaid Loading</p>
+                            <p class="text-sm">Globe and Smart available.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-sky-950 rounded-2xl shadow-xl overflow-hidden flex flex-col text-white">
+                    <div class="bg-sky-900 p-8">
+                        <h3 class="text-2xl font-black uppercase mb-2">Member's Benefits</h3>
+                        <p class="text-xs text-sky-300 font-bold tracking-widest">MEMBERSHIP CATEGORIES</p>
+                    </div>
+                    <div class="p-8 flex-1 space-y-6 text-sm">
+                        <div class="border-b border-white/10 pb-4">
+                            <h4 class="font-black text-amber-400 mb-2 uppercase text-xs">Special Members</h4>
+                            <p class="text-sky-100">Community members: <strong>₱ 300 Monthly</strong> Share Capital.</p>
+                        </div>
+                        <div class="border-b border-white/10 pb-4">
+                            <h4 class="font-black text-amber-400 mb-2 uppercase text-xs">LCCi Employees</h4>
+                            <p class="text-sky-100">Salary Deduction:</p>
+                            <ul class="text-xs mt-2 space-y-1 text-sky-200">
+                                <li>• ₱300 for CU (Every 15th)</li>
+                                <li>• ₱100 for CC (Every 30th)</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="flex justify-between items-center"><span class="text-sky-300 uppercase text-[10px] font-bold">Loan Interest</span> <span class="font-black">1.5% Monthly</span></p>
+                            <p class="flex justify-between items-center"><span class="text-sky-300 uppercase text-[10px] font-bold">Basis</span> <span class="font-black">Diminishing Balance</span></p>
+                            <p class="flex justify-between items-center text-amber-400"><span class="uppercase text-[10px] font-bold">Patronage Refund</span> <span class="font-black">Annual GA</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <section class="py-24 px-4 bg-gray-50 border-t border-gray-100">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-3xl font-black text-sky-950 section-title uppercase mb-12">Picture Portfolio & Documentaries</h2>
+                <div class="grid md:grid-cols-4 gap-4">
+                    <div class="bg-gray-200 h-64 rounded-xl overflow-hidden relative group">
+                        <img src="8.jpg" alt="COOP Meeting" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-sky-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4">
+                            <p class="text-white text-xs font-bold text-center">Office</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-200 h-64 rounded-xl overflow-hidden relative group">
+                        <img src="5.jpg" alt="Office" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-sky-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4">
+                            <p class="text-white text-xs font-bold text-center">CISA Forum & Technical Compliance Workshop</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-200 h-64 rounded-xl overflow-hidden relative group">
+                        <img src="1.jpg" alt="Consumer Store" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-sky-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4">
+                            <p class="text-white text-xs font-bold text-center">Annual General Assembly Highlights</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-200 h-64 rounded-xl overflow-hidden relative group">
+                        <img src="2.jpg" alt="Consumer Store" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-sky-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4">
+                            <p class="text-white text-xs font-bold text-center">Annual General Assembly Highlights</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-200 h-64 rounded-xl overflow-hidden relative group">
+                        <img src="3.jpg" alt="Consumer Store" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-sky-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4">
+                            <p class="text-white text-xs font-bold text-center">Annual General Assembly Highlights</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-200 h-64 rounded-xl overflow-hidden relative group">
+                        <img src="4.jpg" alt="Consumer Store" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-sky-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4">
+                            <p class="text-white text-xs font-bold text-center">Annual General Assembly Highlights</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-200 h-64 rounded-xl overflow-hidden relative group">
+                        <img src="6.jpg" alt="Consumer Store" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-sky-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4">
+                            <p class="text-white text-xs font-bold text-center">Annual General Assembly Highlights</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-200 h-64 rounded-xl overflow-hidden relative group">
+                        <img src="7.jpg" alt="Consumer Store" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-sky-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4">
+                            <p class="text-white text-xs font-bold text-center">Annual General Assembly Highlights</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-200 h-64 rounded-xl overflow-hidden relative group">
+                        <img src="9.jpg" alt="Consumer Store" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-sky-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4">
+                            <p class="text-white text-xs font-bold text-center">Annual General Assembly Highlights</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-200 h-64 rounded-xl overflow-hidden relative group">
+                        <img src="10.jpg" alt="Consumer Store" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-sky-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4">
+                            <p class="text-white text-xs font-bold text-center">Annual General Assembly Highlights</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-200 h-64 rounded-xl overflow-hidden relative group">
+                        <img src="11.jpg" alt="Consumer Store" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-sky-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4">
+                            <p class="text-white text-xs font-bold text-center">Annual General Assembly Highlights</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-200 h-64 rounded-xl overflow-hidden relative group">
+                        <img src="12.jpg" alt="Consumer Store" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-sky-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4">
+                            <p class="text-white text-xs font-bold text-center">Annual General Assembly Highlights</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-200 h-64 rounded-xl overflow-hidden relative group">
+                        <img src="13.jpg" alt="Consumer Store" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-sky-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4">
+                            <p class="text-white text-xs font-bold text-center">Outreach in Iraya Buhi Cam Sur 2019</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-200 h-64 rounded-xl overflow-hidden relative group">
+                        <img src="14.jpg" alt="Consumer Store" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-sky-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4">
+                            <p class="text-white text-xs font-bold text-center">Outreach in Iraya Buhi Cam Sur 2019</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-200 h-64 rounded-xl overflow-hidden flex flex-col items-center justify-center border-2 border-dashed border-sky-300 hover:bg-sky-100 transition cursor-pointer">
+                        <i data-lucide="film" class="w-8 h-8 text-sky-500"></i>
+                        <p class="text-[10px] font-bold text-sky-600 mt-2">DOCUMENTARIES</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-4 bg-white">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-black text-sky-950 uppercase mb-4">Member Feedback</h2>
+                    <p class="text-gray-500">We value your thoughts on how we can improve our service.</p>
+                </div>
+                <form id="feedbackForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <input type="text" id="fbName" required placeholder="Your Name" class="w-full p-4 bg-gray-50 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-sky-500 transition">
+                        <input type="email" id="fbEmail" required placeholder="Email Address" class="w-full p-4 bg-gray-50 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-sky-500 transition">
+                    </div>
+                    <textarea id="fbMsg" rows="5" required placeholder="Share your experience or suggestions..." class="w-full p-4 bg-gray-50 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-sky-500 transition"></textarea>
+                    <button type="submit" class="bg-sky-950 text-white px-12 py-4 rounded-xl font-black hover:bg-sky-800 transition w-full shadow-lg">SUBMIT FEEDBACK</button>
+                </form>
+            </div>
+        </section>
+
+        <footer class="bg-sky-950 text-white py-20 px-4">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-16 mb-16">
+            <div>
+                <div class="flex items-center gap-3 mb-8">
+                    <i data-lucide="building-2" class="w-10 h-10 text-amber-500"></i>
+                    <h4 class="text-2xl font-black tracking-tighter">LCCMPC</h4>
+                </div>
+                <p class="text-sky-200 text-sm leading-relaxed mb-6">Responsive to the needs of stakeholders upholding professional ethics, integrity and resiliency.</p>
+            </div>
+            <div class="space-y-4">
+                <h5 class="text-xs font-black uppercase tracking-widest text-amber-500">Quick Links</h5>
+                <ul class="space-y-3 text-sm font-bold text-sky-100">
+                    <li><a href="#about" class="hover:text-amber-400">Our History</a></li>
+                    <li><a href="#ethics" class="hover:text-amber-400">Ethical Standards</a></li>
+                    <li><a href="#services" class="hover:text-amber-400">Services & Loans</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h5 class="text-xs font-black uppercase tracking-widest text-amber-500">Contact Us</h5>
+                <div class="text-sm space-y-4 text-sky-100">
+                    <p class="flex items-start gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-sky-500 shrink-0"></i> Orobia Building, Lanuza Street, San Francisco, Iriga City (Beside Iriga Papermart)</p>
+                    <p class="flex items-center gap-3"><i data-lucide="phone" class="w-5 h-5 text-sky-500"></i> 0910-233-1984 / 0954-344-5529</p>
+                    <p class="flex items-center gap-3"><i data-lucide="mail" class="w-5 h-5 text-sky-500"></i> lacompc25@gmail.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-[10px] font-black uppercase tracking-[0.3em] text-sky-500">
+            <span onclick="openModal('loginModal')" class="admin-trigger hover:text-sky-300 transition">© 2026 LCC-Iriga Multipurpose Cooperative</span>
+            <div class="mt-4 md:mt-0 flex gap-6">
+                <span>49 Years of Service</span>
+                <span>SEC Registered</span>
+                <span>CDA Reg #0911</span>
+            </div>
+        </div>
+    </footer>
+
+    </div>
+
+    <div id="view-admin" class="hidden-view bg-slate-100 min-h-screen p-6 md:p-10">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-4">
+                <div>
+                    <h2 class="text-3xl font-black text-sky-950 uppercase tracking-tighter">Admin Dashboard</h2>
+                    <p class="text-slate-500 text-sm">Feedback Management System</p>
+                </div>
+                <div class="bg-sky-900 text-white px-6 py-3 rounded-xl shadow-lg border border-sky-800 text-center">
+                    <p class="text-[10px] font-bold text-sky-300 uppercase">Total Messages</p>
+                    <p class="text-2xl font-black" id="statFeedback">0</p>
+                </div>
+            </div>
+
+            <div class="space-y-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-200 relative">
+                    <div class="absolute top-0 right-0 p-6">
+                        <span class="bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded-full" id="unreadBadge">0</span>
+                    </div>
+                    <h3 class="font-black text-sky-950 uppercase mb-6 flex items-center gap-2">
+                        <i data-lucide="message-square" class="text-sky-500"></i> User Feedback
+                    </h3>
+                    <div id="feedbackList" class="space-y-3 max-h-[500px] overflow-y-auto custom-scroll pr-2">
+                        </div>
+                    <div id="noFeedback" class="hidden text-center py-10 text-gray-400 italic text-sm">No feedback messages yet.</div>
+                </div>
+
+                <div class="bg-slate-200 text-slate-600 p-6 rounded-2xl shadow-inner border border-slate-300">
+                    <h3 class="font-black uppercase mb-4 text-xs">System Actions</h3>
+                    <button onclick="resetSystemData()" class="text-xs font-bold text-red-500 hover:text-red-700 flex items-center gap-2">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i> Reset Feedback Database (Debug)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="loginModal" class="modal px-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden relative border border-gray-100 p-8">
+            <button onclick="closeModal('loginModal')" class="absolute top-4 right-4 text-gray-300 hover:text-gray-900 transition"><i data-lucide="x"></i></button>
+            <div class="text-center mb-8">
+                <h3 class="text-2xl font-black text-sky-950 uppercase tracking-tighter">Admin Access</h3>
+                <p class="text-gray-500 text-xs font-bold mt-2">AUTHORIZED PERSONNEL ONLY</p>
+            </div>
+            <div class="space-y-4">
+                <input type="text" id="loginUser" placeholder="Username" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-sky-500 text-sm font-bold">
+                <input type="password" id="loginPass" placeholder="Password" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-sky-500 text-sm font-bold">
+                <button onclick="attemptLogin()" class="w-full bg-sky-800 text-white py-3 rounded-lg font-black hover:bg-sky-900 transition shadow-lg">LOGIN</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. INITIALIZATION & DATA ---
+        lucide.createIcons();
+        
+        const FB_KEY = 'lccmpc_feedback';
+        
+        function initDB() {
+            if (!localStorage.getItem(FB_KEY)) {
+                const initialFeedback = [
+                    { id: 101, name: 'Anonymous Member', msg: 'The new office in Orobia is very accessible. Good job!', date: '2025-12-20' },
+                    { id: 102, name: 'Juan Dela Cruz', msg: 'Could you please add more information about the Providential Loan?', date: '2026-01-14' }
+                ];
+                localStorage.setItem(FB_KEY, JSON.stringify(initialFeedback));
+            }
+        }
+        initDB();
+
+        let currentUser = null;
+
+        // --- 2. VIEW MANAGEMENT ---
+        function switchView(viewName) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden-view'));
+            const targetView = document.getElementById('view-' + viewName);
+            if (targetView) {
+                targetView.classList.remove('hidden-view');
+                setTimeout(() => {
+                    targetView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 50); 
+            }
+        }
+
+        function goHome() {
+            if(currentUser && currentUser.role === 'admin') switchView('admin');
+            else switchView('landing');
+        }
+
+        // --- 3. AUTHENTICATION ---
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        function attemptLogin() {
+            document.activeElement.blur();
+            closeModal('loginModal');
+
+            const u = document.getElementById('loginUser').value.toLowerCase().trim();
+            const p = document.getElementById('loginPass').value.trim();
+
+            if (u === 'admin@gmail.com' && p === 'admin') {
+                currentUser = { role: 'admin', name: 'System Admin' };
+                updateNav(true);
+                renderAdmin();
+                switchView('admin');
+            } else {
+                alert('Access Denied. Invalid Admin Credentials.');
+                openModal('loginModal');
+            }
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            updateNav(false);
+            switchView('landing');
+            document.getElementById('loginUser').value = '';
+            document.getElementById('loginPass').value = '';
+        }
+
+        function updateNav(isLoggedIn) {
+            const pub = document.getElementById('nav-public');
+            const usr = document.getElementById('nav-user');
+            if (isLoggedIn) {
+                pub.classList.remove('lg:flex'); pub.classList.add('hidden');
+                usr.classList.remove('hidden'); usr.classList.add('flex');
+            } else {
+                pub.classList.add('lg:flex'); pub.classList.remove('hidden');
+                usr.classList.add('hidden'); usr.classList.remove('flex');
+            }
+        }
+
+        // --- 4. ADMIN DASHBOARD LOGIC ---
+        function renderAdmin() {
+            const fbDb = JSON.parse(localStorage.getItem(FB_KEY)) || [];
+            
+            document.getElementById('statFeedback').innerText = fbDb.length;
+            document.getElementById('unreadBadge').innerText = fbDb.length;
+
+            const fbList = document.getElementById('feedbackList');
+            fbList.innerHTML = '';
+            
+            if(fbDb.length === 0) {
+                document.getElementById('noFeedback').classList.remove('hidden');
+            } else {
+                document.getElementById('noFeedback').classList.add('hidden');
+                fbDb.forEach(f => {
+                    fbList.innerHTML += `
+                        <div class="bg-gray-50 p-4 rounded-xl text-sm relative group border border-gray-100">
+                            <div class="flex justify-between mb-2">
+                                <p class="font-bold text-sky-900">${f.name}</p>
+                                <span class="text-xs text-gray-400 font-medium">${f.date}</span>
+                            </div>
+                            <p class="text-gray-600 italic leading-relaxed">"${f.msg}"</p>
+                            <button onclick="deleteFeedback(${f.id})" class="absolute top-2 right-2 text-red-300 hover:text-red-500 opacity-0 group-hover:opacity-100 transition p-2"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        </div>
+                    `;
+                });
+            }
+            lucide.createIcons();
+        }
+
+        function deleteFeedback(id) {
+            let db = JSON.parse(localStorage.getItem(FB_KEY));
+            db = db.filter(f => f.id !== id);
+            localStorage.setItem(FB_KEY, JSON.stringify(db));
+            renderAdmin();
+        }
+        
+        function resetSystemData() {
+            if(confirm("Are you sure? This will delete all feedback data.")) {
+                localStorage.removeItem(FB_KEY);
+                location.reload();
+            }
+        }
+
+        // --- 5. FEEDBACK FORM SUBMISSION ---
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('fbName').value;
+            const msg = document.getElementById('fbMsg').value;
+            
+            const db = JSON.parse(localStorage.getItem(FB_KEY)) || [];
+            db.unshift({
+                id: Date.now(),
+                name: name,
+                msg: msg,
+                date: new Date().toLocaleDateString('en-US')
+            });
+            localStorage.setItem(FB_KEY, JSON.stringify(db));
+
+            const btn = this.querySelector('button');
+            const oldText = btn.innerText;
+            btn.innerText = "SENDING...";
+            btn.classList.add('bg-green-600');
+            
+            setTimeout(() => {
+                alert("Feedback Sent! Thank you.");
+                this.reset();
+                btn.innerText = oldText;
+                btn.classList.remove('bg-green-600');
+            }, 800);
+        });
+    </script>
+</body>
+</html>
